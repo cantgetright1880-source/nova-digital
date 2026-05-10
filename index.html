@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Digital — Digital Products for Creators & Entrepreneurs</title>
+    <meta name="description" content="Digital products, Notion templates, AI prompts, and YouTube starter kits. Build your online income with Nova Digital's proven tools.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #22d3ee;
+            --bg: #0f0f1a;
+            --surface: #16162a;
+            --surface-light: #1e1e3a;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --success: #22c55e;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Hero */
+        .hero {
+            position: relative;
+            padding: 120px 0 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.15) 0%, transparent 60%);
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px; background: var(--success);
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { background: var(--surface-light); }
+        
+        /* Products */
+        .section { padding: 80px 0; }
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99,102,241,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .product-card.featured { border-color: rgba(99,102,241,0.4); }
+        .product-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 12px; right: -30px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 36px;
+            transform: rotate(45deg);
+        }
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: var(--surface-light);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .product-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .product-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        .price span {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.875rem;
+            border-radius: 8px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 64px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .newsletter h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .newsletter p {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+        }
+        .newsletter-form input:focus { border-color: var(--primary); }
+        .newsletter-form button {
+            padding: 14px 28px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .newsletter-form button:hover { background: var(--primary-dark); }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 64px 0;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .stat-card .label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 48px 0;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border);
+            margin-top: 80px;
+        }
+        footer a { color: var(--primary); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero { padding: 80px 0 60px; }
+            .hero-cta { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .products-grid { grid-template-columns: 1fr; }
+            .newsletter { padding: 40px 24px; }
+            .newsletter-form { flex-direction: column; }
+            .newsletter-form button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Now Accepting Customers
+            </div>
+            <h1>Digital Products That <span class="gradient">Actually Sell</span></h1>
+            <p>Notion templates, AI prompts, YouTube kits, and creator tools. Everything you need to build an online income stream — without the guesswork.</p>
+            <div class="hero-cta">
+                <a href="#products" class="btn btn-primary">Browse Products →</a>
+                <a href="https://cantgetright.gumroad.com" class="btn btn-ghost" target="_blank">Visit Store</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="number">9</div>
+                    <div class="label">Digital Products</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">$15-79</div>
+                    <div class="label">Price Range</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">25K+</div>
+                    <div class="label">Content Pieces</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">100%</div>
+                    <div class="label">Instant Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Every product includes instant download, lifetime updates, and 30-day guarantee</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card featured">
+                    <div class="product-image">📦</div>
+                    <h3>Creator's Ultimate Toolkit</h3>
+                    <p>All 5 flagship products in one bundle. Notion suite, YouTube kit, AI prompts, social templates, and tools guide.</p>
+                    <div class="product-footer">
+                        <div class="price">$79 <span>$133 value</span></div>
+                        <a href="https://cantgetright.gumroad.com/l/bundle" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎬</div>
+                    <h3>YouTube Faceless Channel Starter Kit</h3>
+                    <p>Complete system for starting a faceless YouTube channel. Scripts, thumbnails, SEO, and monetization roadmap.</p>
+                    <div class="product-footer">
+                        <div class="price">$47</div>
+                        <a href="https://cantgetright.gumroad.com/l/youtube-faceless" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🧠</div>
+                    <h3>Notion Creator Suite</h3>
+                    <p>5 premium Notion templates built for content creators. Content calendar, brand kit, analytics dashboard & more.</p>
+                    <div class="product-footer">
+                        <div class="price">$29</div>
+                        <a href="https://cantgetright.gumroad.com/l/notion-creator" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🤖</div>
+                    <h3>AI Code Verification Checklist</h3>
+                    <p>45-point checklist for safer AI-generated code. Catch bugs, security issues, and logic errors before shipping.</p>
+                    <div class="product-footer">
+                        <div class="price">$29</div>
+                        <a href="https://cantgetright.gumroad.com/l/ai-code-checklist" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💬</div>
+                    <h3>AI Prompt Bundles</h3>
+                    <p>3 niche-specific prompt packs: content creation, business automation, and code generation. Copy-paste ready.</p>
+                    <div class="product-footer">
+                        <div class="price">$19</div>
+                        <a href="https://cantgetright.gumroad.com/l/ai-prompts" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">📱</div>
+                    <h3>Social Media Templates Bundle</h3>
+                    <p>200+ Canva-ready templates for Instagram, TikTok, Twitter/X, and LinkedIn. Editable in minutes.</p>
+                    <div class="product-footer">
+                        <div class="price">$19</div>
+                        <a href="https://cantgetright.gumroad.com/l/social-templates" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">💼</div>
+                    <h3>Prompt Templates for Business</h3>
+                    <p>Business-focused AI prompts for marketing, sales, operations, and customer service. Save hours weekly.</p>
+                    <div class="product-footer">
+                        <div class="price">$19</div>
+                        <a href="https://cantgetright.gumroad.com/l/business-prompts" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">📅</div>
+                    <h3>Social Media Content Calendar</h3>
+                    <p>Done-for-you 30-day content calendar with post ideas, hooks, and optimal timing for every platform.</p>
+                    <div class="product-footer">
+                        <div class="price">$19</div>
+                        <a href="https://cantgetright.gumroad.com/l/content-calendar" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🛠️</div>
+                    <h3>AI Tools Starter Guide</h3>
+                    <p>Curated toolkit of 50+ AI tools every creator should know. With use cases, pricing, and direct links.</p>
+                    <div class="product-footer">
+                        <div class="price">$15</div>
+                        <a href="https://cantgetright.gumroad.com/l/ai-tools-guide" class="btn btn-primary btn-small" target="_blank">Buy Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="newsletter">
+                <h2>Join 1,000+ creators getting weekly tips</h2>
+                <p>Free AI prompts, monetization strategies, and digital product ideas delivered every Monday.</p>
+                <form class="newsletter-form" action="https://api.gumroad.com/v2/subscribe" method="POST" target="_blank">
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                    <input type="hidden" name="seller_id" value="nova-digital">
+                    <button type="submit">Subscribe Free →</button>
+                </form>
+                <p style="margin-top: 16px; font-size: 0.8rem; opacity: 0.6;">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Nova Digital. All products by <a href="https://cantgetright.gumroad.com" target="_blank">Nova Digital</a> on Gumroad.</p>
+            <p style="margin-top: 8px;">Built for creators, by creators.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Track outbound clicks to Gumroad
+        document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
+            link.addEventListener('click', () => {
+                // Analytics could go here
+                console.log('Gumroad click:', link.href);
+            });
+        });
+    </script>
+
+</body>
+</html>
